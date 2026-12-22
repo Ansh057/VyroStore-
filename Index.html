@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VyroStore — Download. Play. Enjoy.</title>
+<style>
+:root{--ink:#21164e;--muted:#756b9b;--purple:#713cf4;--purple2:#9a65ff;--line:#eee7ff;--glass:rgba(255,255,255,.72)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 12%,#f8d8ff 0,transparent 28%),radial-gradient(circle at 90% 15%,#d7fff0 0,transparent 27%),radial-gradient(circle at 80% 90%,#e4ddff 0,transparent 32%),linear-gradient(135deg,#fff8ff,#f3f0ff 55%,#f5fffb);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:22px}.topbar{display:flex;align-items:center;gap:18px;padding:13px 18px;border:1px solid #fff;border-radius:24px;background:var(--glass);box-shadow:0 12px 35px #8062c51a;backdrop-filter:blur(18px);position:sticky;top:12px;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:850;letter-spacing:-1px;white-space:nowrap}.brand b{color:var(--purple)}.brandicon{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#d9c5ff,#7b42f5);color:white;font-size:24px;box-shadow:0 7px 15px #8651ed55}.topnav{display:flex;gap:7px;margin:auto}.navbtn,.pill{padding:11px 16px;border-radius:30px;background:transparent;color:var(--ink);font-weight:650}.navbtn.active,.primary{background:linear-gradient(110deg,#773cf5,#a45dff);color:white;box-shadow:0 7px 18px #8249ed45}.userbtn{padding:11px 17px;border-radius:30px;background:#f1ebff;color:#6233d9;font-weight:750}.hero{margin:24px 0 18px;padding:36px 40px;border-radius:32px;background:linear-gradient(115deg,#f8d8ff,#fff0d9 45%,#d8fff0);display:flex;align-items:center;justify-content:space-between;overflow:hidden;box-shadow:0 15px 35px #a57ad51c}.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.02;margin:0 0 12px;letter-spacing:-2px}.hero h1 span{color:var(--purple)}.hero p{color:#5e5487;font-size:17px;margin:0 0 20px}.hero-art{font-size:clamp(85px,13vw,150px);filter:drop-shadow(0 18px 12px #7750b533);transform:rotate(-9deg);padding:10px 45px}.primary{padding:13px 20px;border-radius:28px;font-weight:750}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 13px}.sectionhead h2{font-size:23px;margin:0;letter-spacing:-.6px}.muted{color:var(--muted)}.categories{display:flex;gap:10px;flex-wrap:wrap}.cat{background:#ffffffb8;border:1px solid white;padding:12px 18px;border-radius:22px;box-shadow:0 7px 20px #8b6bc51a;color:#4c3c7e;font-weight:700}.cat.active{background:#713cf4;color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.appcard{background:var(--glass);border:1px solid white;border-radius:24px;padding:15px;box-shadow:0 10px 25px #8062c51a;min-width:0}.appmain{display:flex;gap:13px;align-items:center}.appicon{width:68px;height:68px;flex:0 0 68px;border-radius:19px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#ffdbbc,#f5b9e9)}.appcard:nth-child(3n+2) .appicon{background:linear-gradient(135deg,#d4f8d5,#a9e9f4)}.appcard:nth-child(3n) .appicon{background:linear-gradient(135deg,#d9d1ff,#a7caff)}.appcard h3{font-size:17px;margin:0 0 4px}.appcard small{color:var(--muted)}.cardfoot{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.download{background:#eee6ff;color:#6837db;border-radius:20px;padding:9px 13px;font-weight:750}.download:hover,.cat:hover{filter:brightness(.97)}.banner{margin-top:22px;padding:19px 22px;border-radius:23px;background:linear-gradient(100deg,#e9d5ff,#ffe2ed,#d7fff0);display:flex;justify-content:space-between;align-items:center}.banner strong{font-size:19px}.page{display:none}.page.active{display:block}.search{width:100%;padding:15px 18px;border:1px solid white;border-radius:20px;background:#ffffffb9;outline:none;box-shadow:0 7px 20px #8062c512;margin:5px 0 17px}.empty{padding:35px;text-align:center;background:#ffffff9c;border-radius:24px;color:var(--muted)}.uploadbox{padding:30px;text-align:center;border:2px dashed #c9b5ff;border-radius:25px;background:#ffffff8c}.uploadbox input{display:block;margin:16px auto}.profilebox{padding:28px;border-radius:25px;background:var(--glass);border:1px solid white}.bottomnav{display:none}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#2d205d;color:white;padding:12px 18px;border-radius:25px;box-shadow:0 8px 25px #24134c44;display:none;z-index:10}
+@media(max-width:760px){.shell{padding:12px 12px 88px}.topbar{padding:10px 12px;gap:8px}.brand{font-size:21px}.brandicon{width:38px;height:38px}.topnav{display:none}.userbtn{margin-left:auto}.hero{padding:25px 22px;border-radius:25px}.hero-art{padding:0 0 0 8px;font-size:80px}.hero p{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.appcard{padding:11px;border-radius:19px}.appicon{width:52px;height:52px;flex-basis:52px;font-size:27px;border-radius:15px}.appmain{gap:9px}.appcard h3{font-size:14px}.appcard small{font-size:11px}.cardfoot{gap:5px;font-size:12px}.download{padding:8px 9px;font-size:11px}.sectionhead h2{font-size:20px}.bottomnav{display:flex;position:fixed;bottom:10px;left:10px;right:10px;z-index:8;justify-content:space-around;padding:9px 5px;background:#ffffffdf;border:1px solid white;border-radius:23px;box-shadow:0 8px 30px #6c4ca52b;backdrop-filter:blur(18px)}.bottomnav button{background:transparent;color:#8175a8;font-size:11px;font-weight:700;display:grid;gap:3px;place-items:center}.bottomnav button span{font-size:20px}.bottomnav button.active{color:#713cf4}.banner{gap:12px}.banner .primary{font-size:12px;padding:10px 13px}}
+@media(max-width:390px){.hero-art{font-size:62px}.grid{grid-template-columns:1fr}.appicon{width:60px;height:60px;flex-basis:60px}}
+.uploadbox input,.uploadbox select,.uploadbox textarea,dialog input{display:block;width:100%;max-width:420px;margin:6px auto 12px;padding:13px 15px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:inherit}.uploadbox label{display:block;font-weight:700;font-size:13px}
+.appicon img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.tag{display:inline-block;background:#f1ebff;color:#6233d9;border-radius:12px;padding:2px 8px;font-size:11px;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+dialog{width:min(340px,90vw);border:0;border-radius:25px;padding:22px;color:var(--ink);text-align:center}dialog::backdrop{background:#21164e88}.err{color:#c0264b;font-size:13px}.grid,#homeGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:hidden;cursor:pointer;color:var(--ink)}
+.tile .appicon,.detail .appicon{width:72px;height:72px;flex:0 0 72px}.tile strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail{text-align:center;overflow-wrap:anywhere}.detail .appicon{margin:auto;width:110px;height:110px;font-size:52px}.detail .actions{justify-content:center}.grid .empty{grid-column:1/-1}
+.detail .download{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 18px;border-radius:999px;border:1.5px solid #ffffffd9;color:#5b21a6;font-weight:700;font-size:16px;background:linear-gradient(120deg,#f9c9f3,#d9c8ff 45%,#e6ffb8);box-shadow:0 8px 22px #8f63e035,inset 0 1px 0 #fff}
+.detail .download::before{content:"";width:22px;height:22px;background:#5b21a6;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.detail .download[data-act=save]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E")}
+.detail .download:not([data-act=save]):not([data-act=del]){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E")}
+.detail .download[data-act=del]::before{display:none}
+.detail .download:active{transform:scale(.97)}
+.rate{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.star{background:none;font-size:38px;line-height:1;color:#d9d0f0;padding:2px 4px}.star.on{color:#f5a623}
+.backbtn{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:10px 20px 10px 12px;border-radius:999px;border:1.5px solid #ffffffd9;color:#5b21a6;font-weight:750;font-size:15px;background:linear-gradient(120deg,#f9c9f3,#d9c8ff 45%,#e6ffb8);box-shadow:0 8px 22px #8f63e035,inset 0 1px 0 #fff}.backbtn[hidden]{display:none}.backbtn:active{transform:scale(.97)}
+.shell>.backbtn{position:sticky;top:84px;z-index:4}
+.avatar{width:110px;height:110px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:54px;overflow:hidden;background:linear-gradient(135deg,#d9c5ff,#7b42f5);border:3px solid #fff;box-shadow:0 8px 20px #8651ed44}.avatar img{width:100%;height:100%;object-fit:cover}
+.profilebox{text-align:center}.profilebox input:not([type=file]){display:block;width:100%;max-width:360px;margin:6px auto 12px;padding:13px 15px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:inherit}.profilebox label{display:block;font-weight:700;font-size:13px}.profilebox input[type=file]{display:block;margin:8px auto 14px;max-width:100%}
+.owner{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.gbtn{display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border-radius:999px;background:#fff;color:#3c3c3c;border:1px solid #dcd3f5;font-weight:700;font-size:16px;box-shadow:0 8px 22px #8f63e02e}.gbtn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="brandicon">🎮</div><div>Vyro<b>Store</b></div></div>
+  <nav class="topnav">
+    <button class="navbtn active" data-page="home">Home</button><button class="navbtn" data-page="games">Games</button><button class="navbtn" data-page="apps">Apps</button><button class="navbtn" data-page="updates">Updates</button>
+  </nav>
+  <button class="userbtn" data-page="profile">👤 Profile</button>
+</header>
+<button class="backbtn" id="backBtn" hidden aria-label="Peeche jao"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero"><div><h1>Explore. Download.<br><span>Be Ahead!</span></h1><p>Get your favourite games and apps in one place.</p><button class="primary" data-page="games">Browse Downloads →</button></div><div class="hero-art">🎮</div></div>
+  <div class="sectionhead"><h2>Explore Categories</h2><span class="muted">Find your favourite</span></div>
+  <div class="categories"><button class="cat" data-page="games">🎮 Games</button><button class="cat" data-page="apps">▦ Apps</button><button class="cat" data-page="updates">⚡ Updates</button><button class="cat" data-page="popular">⭐ Popular</button></div>
+  <div class="sectionhead"><h2>Trending Now</h2><button class="pill" data-page="popular">See all →</button></div>
+  <div class="grid" id="homeGrid"></div>
+  
+</section>
+
+<section class="page" id="games"><div class="sectionhead"><h2>🎮 All Games</h2><span class="muted">Discover something new</span></div><input class="search" placeholder="Search games..." data-search="games"><div class="grid" id="gamesGrid"></div></section>
+<section class="page" id="apps"><div class="sectionhead"><h2>▦ Popular Apps</h2><span class="muted">Useful apps</span></div><input class="search" placeholder="Search apps..." data-search="apps"><div class="grid" id="appsGrid"></div></section>
+<section class="page" id="popular"><div class="sectionhead"><h2>⭐ Popular Downloads</h2></div><div class="grid" id="popularGrid"></div></section>
+<section class="page" id="updates"><div class="sectionhead"><h2>⚡ Latest Updates</h2></div><div class="empty">✨ App updates will appear here when you add them.</div></section>
+<section class="page" id="library"><div class="sectionhead"><h2>📚 My Library</h2></div><div id="libraryGrid" class="grid"></div><div id="libraryEmpty" class="empty">Your saved games and apps will appear here.</div></section>
+<section class="page" id="downloads"><div class="sectionhead"><h2>⬇ Downloads</h2></div><div id="downloadsGrid" class="grid"></div><div id="downloadsEmpty" class="empty">No downloads yet. Choose a game or app to get started.</div></section>
+<section class="page" id="upload"><div class="sectionhead"><h2>⬆ Upload a file</h2></div><div class="uploadbox"><div style="font-size:48px">📦</div><h2>Share your game or app</h2><p class="muted">App ki details bharo. APK ka Google Drive link do (Anyone with the link).</p>
+<label>Logo<input type="file" id="fLogo" accept="image/*"></label>
+<label>App name<input id="fName" maxlength="40"></label>
+<label>Category<select id="fType"><option value="app">App</option><option value="game">Game</option></select></label>
+<label>Description<textarea id="fDesc" rows="3" maxlength="160"></textarea></label>
+<label>Tag<input id="fTag" maxlength="20" placeholder="jaise: Tool, Racing"></label>
+<label>APK download link (Drive)<input id="fApk" placeholder="https://drive.google.com/..."></label>
+<label>HTML file link (Drive)<input id="fHtml" placeholder="https://drive.google.com/..."></label>
+<label>Coming soon date (optional)<input type="date" id="fDate"></label>
+<button class="primary" id="uploadBtn">Add to VyroStore</button><div id="uploadStatus" class="muted"></div></div></section>
+<section class="page" id="detail"><div class="profilebox detail" id="detailBox"></div></section>
+<section class="page" id="login"><div class="sectionhead"><h2>Login</h2></div><div class="profilebox"><div class="avatar">⭐</div><h2>Rating dene ke liye login karo</h2><p class="muted">Ek Google account se ek hi rating di ja sakti hai.</p><button class="gbtn" id="loginBtn"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button></div></section>
+<section class="page" id="profile"><div class="sectionhead"><h2>👤 Your Profile</h2></div><div class="profilebox" id="profileBox"></div></section>
+</main>
+</div>
+<nav class="bottomnav">
+<button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="apps"><span>▦</span>Apps</button><button data-page="games"><span>🎮</span>Games</button><button data-page="library"><span>▣</span>Library</button><button data-page="profile"><span>♙</span>Profile</button>
+</nav>
+<div class="toast" id="toast"></div>
+<dialog id="lock"><h3 id="lockTitle"></h3><input type="password" id="pass" placeholder="Password"><input type="password" id="pass2" placeholder="Password dobara likho"><div class="err" id="err"></div><button class="pill" id="cancel">Cancel</button> <button class="primary" id="ok">OK</button></dialog>
+<script>
+const items=[
+ {name:"BGMI",type:"game",icon:"🎯",desc:"Battle Royale Game",rating:"4.6",size:"2.1 GB"},
+ {name:"Minecraft",type:"game",icon:"🟩",desc:"Build · Explore · Survive",rating:"4.8",size:"780 MB"},
+ {name:"CarX Street",type:"game",icon:"🏎️",desc:"Racing Simulator",rating:"4.7",size:"1.8 GB"},
+ {name:"Forza Horizon",type:"game",icon:"🚘",desc:"Open-world racing",rating:"4.8",size:"3.4 GB"},
+ {name:"WhatsApp",type:"app",icon:"💬",desc:"Chat and connect",rating:"4.7",size:"85 MB"},
+ {name:"YouTube",type:"app",icon:"▶️",desc:"Watch and explore",rating:"4.8",size:"120 MB"},
+ {name:"Instagram",type:"app",icon:"📸",desc:"Share your moments",rating:"4.6",size:"95 MB"},
+ {name:"Chrome",type:"app",icon:"🌐",desc:"Browse the web",rating:"4.7",size:"110 MB"}
+];
+let library=[],downloads=[],uploaded=[];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function card(item){return `<button class="appcard tile" data-open="${esc(item.name)}"><div class="appicon">${item.logo?`<img src="${esc(item.logo)}" alt="">`:item.icon}</div><strong>${esc(item.name)}</strong><small class="muted">${esc(item.tag||(item.type==="game"?"Game":"App"))}${stat(item.name).n?" · ★ "+stat(item.name).avg.toFixed(1):""}</small></button>`}
+let selected="";
+function renderDetail(){const x=[...items,...uploaded].find(i=>i.name===selected);$("detailBox").innerHTML=x?fullCard(x)+rateBox(x.name):'<p class="muted">App nahi mili.</p>'}
+function myRates(){const m={};if(window.vsUser)ratings.filter(r=>r.uid===window.vsUser.uid).forEach(r=>m[decodeURIComponent(r.app)]=r.stars);return m}
+function rateBox(name){const r=myRates()[name]||0;return `<div class="rate" role="group" aria-label="Rating"><div class="muted">${stat(name).n?"★ "+stat(name).avg.toFixed(1)+" ("+stat(name).n+" ratings)":"Abhi koi rating nahi"}<br>${r?"Aapki rating: "+r+" / 5":"Is app ko rate karo"}</div><div>${[1,2,3,4,5].map(n=>`<button class="star${n<=r?" on":""}" data-star="${n}" aria-label="${n} star">★</button>`).join("")}</div></div>`}
+window.VS_FIREBASE={apiKey:"AIzaSyCkNYbGayLbVJVG16EXaaUSkX7XhYwZDRM",authDomain:"vyrostore-cdceb.firebaseapp.com",projectId:"vyrostore-cdceb",storageBucket:"vyrostore-cdceb.firebasestorage.app",messagingSenderId:"22756708188",appId:"1:22756708188:web:2a451ac7965ee0edeb3b99"};
+const OWNER="a41015627@gmail.com";
+let ratings=[];
+const key=n=>encodeURIComponent(n);
+const isOwner=()=>!!window.vsUser&&window.vsUser.email===OWNER;
+function stat(name){const l=ratings.filter(r=>r.app===key(name));return {n:l.length,avg:l.length?l.reduce((t,r)=>t+r.stars,0)/l.length:0}}
+window.vsUser=null;
+window.vsLogin=()=>toast("Login load ho raha hai, internet check karo");
+window.vsLogout=()=>{};
+let pendingStar=0;
+async function rateNow(v){const r=myRates()[selected]||0;if(r&&v<r&&v<3){toast("Rating 3 star se neeche nahi ja sakti");return}try{await window.vsRate(key(selected),v);toast("Rating save ho gayi")}catch(e){toast("Rating save nahi hui: "+(e.code||e.message))}}
+window.onData=(a,r)=>{if(a)uploaded=a.map(prep);if(r)ratings=r;render()};
+window.onAuth=u=>{renderProfile();render();if(u&&current==="login"){back();if(pendingStar){const v=pendingStar;pendingStar=0;rateNow(v)}}};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-star]");
+ if(b){const v=+b.dataset.star;if(!window.vsUser){pendingStar=v;go("login");return}rateNow(v);return}
+ if(e.target.closest("#loginBtn"))window.vsLogin();
+ if(e.target.closest("#logoutBtn")){window.vsLogout();toast("Logout ho gaya")}});
+function fullCard(item){
+ const n=esc(item.name), has=item.apk||item.html||item.file;
+ let soon="";
+ if(!has&&item.date){const ms=new Date(item.date+"T00:00:00")-Date.now();soon=ms>0?`⏳ ${Math.floor(ms/864e5)}d ${Math.floor(ms/36e5)%24}h ${Math.floor(ms/6e4)%60}m`:"Coming soon"}
+ else if(!has&&item.own)soon="Coming soon";
+ const own=item.own?`<div class="actions">${item.apk||item.file?`<button class="download" data-act="apk" data-name="${n}">Download APK</button>`:""}${item.html?`<button class="download" data-act="html" data-name="${n}">Download 2</button>`:""}${isOwner()?`<button class="download" data-act="del" data-name="${n}">Remove</button>`:""}</div>${item.apk||item.file?'<small class="muted">APK download karke kholo, phir Install dabao.</small>':""}`:"";
+ return `<article><div><div class="appicon">${item.logo?`<img src="${esc(item.logo)}" alt="">`:item.icon}</div><div><h3>${n}</h3><small>${esc(item.desc||"")}</small>${item.tag?`<br><span class="tag">${esc(item.tag)}</span>`:""}</div></div><p class="muted">${item.type==="game"?"Game":"App"}</p><div><p>${soon||`<small>${item.size||""}</small>`}</p><div class="actions"><button class="download" data-act="save" data-name="${n}">Save</button>${item.own?"":` <button class="download" data-act="get" data-name="${n}">Download</button>`}</div></div>${own}</article>`}
+const NORATE='<div class="empty">Abhi kisi ko rating nahi mili. Kisi app ko kholkar star do, wo yahan aa jayegi.</div>';
+function trending(){return [...items,...uploaded].map(x=>({x,s:stat(x.name)})).filter(o=>o.s.n).sort((a,b)=>b.s.avg-a.s.avg||b.s.n-a.s.n).slice(0,10).map(o=>o.x)}
+function render(){const all=[...items,...uploaded];document.getElementById("homeGrid").innerHTML=trending().map(card).join("")||NORATE;document.getElementById("gamesGrid").innerHTML=all.filter(x=>x.type==="game").map(card).join("");document.getElementById("appsGrid").innerHTML=all.filter(x=>x.type==="app").map(card).join("");document.getElementById("popularGrid").innerHTML=trending().map(card).join("")||NORATE;document.getElementById("libraryGrid").innerHTML=library.map(card).join("");document.getElementById("downloadsGrid").innerHTML=downloads.map(card).join("");renderDetail();document.getElementById("libraryEmpty").style.display=library.length?"none":"block";document.getElementById("downloadsEmpty").style.display=downloads.length?"none":"block"}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
+function saveItem(name){let x=[...items,...uploaded].find(i=>i.name===name);if(!library.some(i=>i.name===name)){library.push(x);render();toast(name+" saved to Library")}else toast("Already in your Library")}
+function downloadItem(name){let x=[...items,...uploaded].find(i=>i.name===name);if(!downloads.some(i=>i.name===name)){downloads.push(x);render();toast(name+" added to Downloads")}else toast("Already in Downloads")}
+let current="home";
+function showPage(page){if(!$(page))page="home";current=page;$("backBtn").hidden=page==="home";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"})}
+let stack=[],allowed="";
+function route(){const p=location.hash.slice(1)||"home";if($("lock").open)$("lock").close();let t=p;if(t==="upload"&&allowed!=="upload")t="home";if(t==="detail"&&!selected)t="home";if(stack.length>1&&stack[stack.length-2]===t)stack.pop();else if(stack[stack.length-1]!==t)stack.push(t);showPage(t)}
+function go(page){if(page===current)return;allowed=page;location.hash=page;route()}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page)});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t){selected=t.dataset.open;renderDetail();go("detail")}});
+function back(){if(stack.length>1){stack.pop();showPage(stack[stack.length-1]);try{history.back()}catch(e){}}else showPage("home")}
+$("backBtn").onclick=back;
+document.querySelectorAll("[data-search]").forEach(input=>input.addEventListener("input",()=>{let type=input.dataset.search,term=input.value.toLowerCase();let list=[...items,...uploaded].filter(x=>x.type===(type==="games"?"game":"app")&&x.name.toLowerCase().includes(term));document.getElementById(type+"Grid").innerHTML=list.map(card).join("")||'<div class="empty">No results found.</div>'}));
+function ask(then){if(isOwner())return then();if(!window.vsUser){go("login");return}toast("Ye account owner ka nahi hai")}
+const prep=a=>Object.assign(a,{own:true,icon:"📁",size:""});
+const link=v=>/^https?:\/\/\S+$/i.test(v);
+function smallLogo(f){return new Promise(done=>{if(!f)return done("");const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=400;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,400,400);URL.revokeObjectURL(img.src);done(c.toDataURL("image/jpeg",.85))};img.onerror=()=>done("");img.src=URL.createObjectURL(f)})}
+$("uploadBtn").onclick=()=>{
+ const name=$("fName").value.trim(),desc=$("fDesc").value.trim(),apk=$("fApk").value.trim(),html=$("fHtml").value.trim(),date=$("fDate").value;
+ if(!name||!desc)return toast("App name aur description likho");
+ if([...items,...uploaded].some(i=>i.name.toLowerCase()===name.toLowerCase()))return toast("Is naam ki app pehle se hai");
+ if((apk&&!link(apk))||(html&&!link(html)))return toast("Link http se shuru hona chahiye");
+ if(!apk&&!html&&!date)return toast("Link ya date me se kuch do");
+ ask(async()=>{
+  const app={name,desc,apk,html,date,type:$("fType").value,tag:$("fTag").value.trim(),logo:await smallLogo($("fLogo").files[0]),created:Date.now()};
+  try{await window.vsAdd(key(name),app)}catch(e){return toast("Save nahi hua: "+(e.code||e.message))}
+  ["fLogo","fName","fDesc","fTag","fApk","fHtml","fDate"].forEach(i=>$(i).value="");toast("App add ho gaya");go(app.type+"s")})};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;const{act,name}=b.dataset;
+ if(act==="save")return saveItem(name);if(act==="get")return downloadItem(name);
+ const x=uploaded.find(i=>i.name===name);if(!x)return;
+ if(act==="del")return ask(async()=>{if(!confirm(name+" ko hata dein?"))return;try{await window.vsDel(x.id);toast("App hata diya");if(current==="detail")back()}catch(e){toast("Delete nahi hua: "+(e.code||e.message))}});
+ const l=document.createElement("a");
+ l.href=act==="apk"?x.apk:x.html;l.target="_blank";l.rel="noopener";
+ l.click();if(!downloads.includes(x)){downloads.push(x);render()}});
+setInterval(()=>{if(uploaded.some(i=>i.date)&&!document.querySelector("[data-search]:focus"))render()},60000);
+route();
+render();
+function pf(){try{return JSON.parse(localStorage.getItem("vs_profile"))||{}}catch(e){return {}}}
+function renderProfile(){const p=pf();$("profileBox").innerHTML=`<div class="avatar">${p.dp?`<img src="${esc(p.dp)}" alt="">`:"🙂"}</div><h2>${esc(p.name||"Welcome to VyroStore")}</h2><p class="muted">Apna naam aur DP badlo.</p><input id="pName" maxlength="30" placeholder="Aapka naam" value="${esc(p.name||"")}"><label>DP (photo)<input type="file" id="pDp" accept="image/*"></label><button class="primary" id="pSave">Save profile</button>${window.vsUser?`<p class="muted">Login: ${esc(window.vsUser.email||"")}</p><button class="pill" id="logoutBtn">Logout</button>`:""}<div class="owner"><h3>Owner</h3><p class="muted">Sirf owner ka Google account app ya game add kar sakta hai.</p><button class="primary" id="ownerBtn">${isOwner()?"＋ Add app / game":"Owner login"}</button></div>`}
+function updateUser(){const n=pf().name;document.querySelector(".userbtn").textContent="👤 "+(n?n.slice(0,12):"Profile")}
+function dpImage(f){return new Promise(done=>{if(!f)return done("");const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=320;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,320,320);URL.revokeObjectURL(img.src);done(c.toDataURL("image/jpeg",.85))};img.onerror=()=>done("");img.src=URL.createObjectURL(f)})}
+document.addEventListener("click",async e=>{
+ if(e.target.closest("#ownerBtn"))return ask(()=>go("upload"));
+ if(!e.target.closest("#pSave"))return;
+ const old=pf(),f=$("pDp").files[0],dp=await dpImage(f);
+ if(f&&!dp)return toast("Ye photo nahi khuli, doosri chuno");
+ try{localStorage.setItem("vs_profile",JSON.stringify({name:$("pName").value.trim(),dp:dp||old.dp||""}))}catch(x){return toast("Profile save nahi hui")}
+ renderProfile();updateUser();toast("Profile save ho gaya")});
+renderProfile();updateUser();
+</script>
+<script type="module">
+const cfg=window.VS_FIREBASE;
+if(cfg&&cfg.apiKey){
+ try{
+  const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const A=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+  const F=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+  const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
+  window.vsAdd=(id,d)=>F.setDoc(F.doc(db,"apps",id),d);
+  window.vsDel=id=>F.deleteDoc(F.doc(db,"apps",id));
+  window.vsRate=(k,v)=>F.setDoc(F.doc(db,"ratings",k+"_"+auth.currentUser.uid),{app:k,uid:auth.currentUser.uid,stars:v});
+  const fail=e=>toast("Data load nahi hua: "+e.code);
+  F.onSnapshot(F.collection(db,"apps"),q=>window.onData(q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.created-b.created),null),fail);
+  F.onSnapshot(F.collection(db,"ratings"),q=>window.onData(null,q.docs.map(d=>d.data())),fail);
+  window.vsLogin=async()=>{try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(e){toast("Login nahi hua: "+(e.code||e.message))}};
+  window.vsLogout=()=>A.signOut(auth);
+  A.onAuthStateChanged(auth,u=>{window.vsUser=u;window.onAuth&&window.onAuth(u)});
+ }catch(e){toast("Firebase load nahi hua")}
+}
+</script>
+</body>
+</html>
