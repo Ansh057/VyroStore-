@@ -80,16 +80,7 @@ dialog{width:min(340px,90vw);border:0;border-radius:25px;padding:22px;color:var(
 <div class="toast" id="toast"></div>
 <dialog id="lock"><h3 id="lockTitle"></h3><input type="password" id="pass" placeholder="Password"><input type="password" id="pass2" placeholder="Password dobara likho"><div class="err" id="err"></div><button class="pill" id="cancel">Cancel</button> <button class="primary" id="ok">OK</button></dialog>
 <script>
-const items=[
- {name:"BGMI",type:"game",icon:"🎯",desc:"Battle Royale Game",rating:"4.6",size:"2.1 GB"},
- {name:"Minecraft",type:"game",icon:"🟩",desc:"Build · Explore · Survive",rating:"4.8",size:"780 MB"},
- {name:"CarX Street",type:"game",icon:"🏎️",desc:"Racing Simulator",rating:"4.7",size:"1.8 GB"},
- {name:"Forza Horizon",type:"game",icon:"🚘",desc:"Open-world racing",rating:"4.8",size:"3.4 GB"},
- {name:"WhatsApp",type:"app",icon:"💬",desc:"Chat and connect",rating:"4.7",size:"85 MB"},
- {name:"YouTube",type:"app",icon:"▶️",desc:"Watch and explore",rating:"4.8",size:"120 MB"},
- {name:"Instagram",type:"app",icon:"📸",desc:"Share your moments",rating:"4.6",size:"95 MB"},
- {name:"Chrome",type:"app",icon:"🌐",desc:"Browse the web",rating:"4.7",size:"110 MB"}
-];
+const items=[];
 let library=[],downloads=[],uploaded=[];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -125,7 +116,7 @@ function fullCard(item){
  return `<article><div><div class="appicon">${item.logo?`<img src="${esc(item.logo)}" alt="">`:item.icon}</div><div><h3>${n}</h3><small>${esc(item.desc||"")}</small>${item.tag?`<br><span class="tag">${esc(item.tag)}</span>`:""}</div></div><p class="muted">${item.type==="game"?"Game":"App"}</p><div><p>${soon||`<small>${item.size||""}</small>`}</p><div class="actions"><button class="download" data-act="save" data-name="${n}">Save</button>${item.own?"":` <button class="download" data-act="get" data-name="${n}">Download</button>`}</div></div>${own}</article>`}
 const NORATE='<div class="empty">Abhi kisi ko rating nahi mili. Kisi app ko kholkar star do, wo yahan aa jayegi.</div>';
 function trending(){return [...items,...uploaded].map(x=>({x,s:stat(x.name)})).filter(o=>o.s.n).sort((a,b)=>b.s.avg-a.s.avg||b.s.n-a.s.n).slice(0,10).map(o=>o.x)}
-function render(){const all=[...items,...uploaded];document.getElementById("homeGrid").innerHTML=trending().map(card).join("")||NORATE;document.getElementById("gamesGrid").innerHTML=all.filter(x=>x.type==="game").map(card).join("");document.getElementById("appsGrid").innerHTML=all.filter(x=>x.type==="app").map(card).join("");document.getElementById("popularGrid").innerHTML=trending().map(card).join("")||NORATE;document.getElementById("libraryGrid").innerHTML=library.map(card).join("");document.getElementById("downloadsGrid").innerHTML=downloads.map(card).join("");renderDetail();document.getElementById("libraryEmpty").style.display=library.length?"none":"block";document.getElementById("downloadsEmpty").style.display=downloads.length?"none":"block"}
+function render(){const all=[...items,...uploaded];document.getElementById("homeGrid").innerHTML=trending().map(card).join("")||NORATE;document.getElementById("gamesGrid").innerHTML=all.filter(x=>x.type==="game").map(card).join("")||'<div class="empty">Abhi koi game nahi hai.</div>';document.getElementById("appsGrid").innerHTML=all.filter(x=>x.type==="app").map(card).join("")||'<div class="empty">Abhi koi app nahi hai.</div>';document.getElementById("popularGrid").innerHTML=trending().map(card).join("")||NORATE;document.getElementById("libraryGrid").innerHTML=library.map(card).join("");document.getElementById("downloadsGrid").innerHTML=downloads.map(card).join("");renderDetail();document.getElementById("libraryEmpty").style.display=library.length?"none":"block";document.getElementById("downloadsEmpty").style.display=downloads.length?"none":"block"}
 function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",1900)}
 function saveItem(name){let x=[...items,...uploaded].find(i=>i.name===name);if(!library.some(i=>i.name===name)){library.push(x);render();toast(name+" saved to Library")}else toast("Already in your Library")}
 function downloadItem(name){let x=[...items,...uploaded].find(i=>i.name===name);if(!downloads.some(i=>i.name===name)){downloads.push(x);render();toast(name+" added to Downloads")}else toast("Already in Downloads")}
