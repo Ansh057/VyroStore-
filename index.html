@@ -19,7 +19,7 @@ dialog{width:min(340px,90vw);border:0;border-radius:25px;padding:22px;color:var(
 .detail .download{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 18px;border-radius:999px;border:1.5px solid #ffffffd9;color:#5b21a6;font-weight:700;font-size:16px;background:linear-gradient(120deg,#f9c9f3,#d9c8ff 45%,#e6ffb8);box-shadow:0 8px 22px #8f63e035,inset 0 1px 0 #fff}
 .detail .download::before{content:"";width:22px;height:22px;background:#5b21a6;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 .detail .download[data-act=save]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E")}
-.detail .download:not([data-act=save]):not([data-act=del]):not([data-act=html]){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E")}
+.detail .download:not([data-act=save]):not([data-act=del]):not([data-act=html]):not([data-act=edit]){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E")}
 .detail .download[data-act=del]::before{display:none}
 .detail .download:active{transform:scale(.97)}
 .rate{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
@@ -61,6 +61,7 @@ dialog{width:min(340px,90vw);border:0;border-radius:25px;padding:22px;color:var(
 .tiledl.play{color:#fff;background:linear-gradient(105deg,#00c94f,#7fd91c 50%,#ffc400);box-shadow:0 6px 14px #34b83a55;text-shadow:0 1px 3px #0a5c1f99}
 .tiledl.visit{color:#2a1400;background:linear-gradient(105deg,#ffd426,#ff9d3c 50%,#ff5fa8);box-shadow:0 6px 14px #ff7a5c55}
 .tiledl.wide{width:auto;min-width:130px;margin:0;display:inline-flex;padding:11px 22px}
+.tiledl.play,.tiledl.visit{color:#fff;text-shadow:none;background:radial-gradient(circle at 90% 10%,#ffe98a,#ffe98a00 45%),linear-gradient(105deg,#6a12ff,#9b2cff 45%,#69a8ff 75%,#63f5c8);box-shadow:0 6px 14px #7a3cff44}
 </style>
 </head>
 <body>
@@ -136,7 +137,7 @@ window.vsLogin=()=>toast("Login load ho raha hai, internet check karo");
 window.vsLogout=()=>{};
 let pendingStar=0;
 async function rateNow(v){const r=myRates()[selected]||0;if(r&&v<r&&v<3){toast("Rating 3 star se neeche nahi ja sakti");return}try{await window.vsRate(key(selected),v);toast("Rating save ho gayi")}catch(e){toast("Rating save nahi hui: "+(e.code||e.message))}}
-window.onData=(a,r)=>{if(a){const gone=new Set(a.filter(x=>x.deleted).map(x=>x.id));items=DEMOS.filter(d=>!gone.has(d.id));uploaded=a.filter(x=>!x.deleted).map(prep)}if(r)ratings=r;render()};
+window.onData=(a,r)=>{if(a){const gone=new Set(a.map(x=>x.id));items=DEMOS.filter(d=>!gone.has(d.id));uploaded=a.filter(x=>!x.deleted).map(prep)}if(r)ratings=r;render()};
 window.onAuth=u=>{renderProfile();render();if(u&&current==="login"){back();if(pendingStar){const v=pendingStar;pendingStar=0;rateNow(v)}}};
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-star]");
@@ -148,7 +149,7 @@ function fullCard(item){
  let soon="";
  if(!has&&item.date){const ms=new Date(item.date+"T00:00:00")-Date.now();soon=ms>0?`⏳ ${Math.floor(ms/864e5)}d ${Math.floor(ms/36e5)%24}h ${Math.floor(ms/6e4)%60}m`:"Coming soon"}
  else if(!has&&item.own)soon="Coming soon";
- const own=item.own?`<div class="actions">${item.apk||item.file?`<button class="download" data-act="apk" data-name="${n}">Download APK</button>`:""}${item.html?`${linkBtn(item,"tiledl wide")}`:""}${isOwner()?`<button class="download" data-act="del" data-name="${n}">Remove</button>`:""}</div>${item.apk||item.file?'<small class="muted">APK download karke kholo, phir Install dabao.</small>':""}`:"";
+ const own=item.own?`<div class="actions">${item.apk||item.file?`<button class="download" data-act="apk" data-name="${n}">Download APK</button>`:""}${item.html?`${linkBtn(item,"tiledl wide")}`:""}${isOwner()?`<button class="download" data-act="edit" data-name="${n}">✏️ Edit</button><button class="download" data-act="del" data-name="${n}">Remove</button>`:""}</div>${item.apk||item.file?'<small class="muted">APK download karke kholo, phir Install dabao.</small>':""}`:"";
  return `<article><div><div class="appicon">${item.logo?`<img src="${esc(item.logo)}" alt="">`:item.icon}</div><div><h3>${n}</h3><small>${esc(item.desc||"")}</small>${item.tag?`<br><span class="tag">${esc(item.tag)}</span>`:""}</div></div><p class="muted">${item.type==="game"?"Game":"App"}</p><div><p>${soon||`<small>${item.size||""}</small>`}</p><div class="actions"><button class="download" data-act="save" data-name="${n}">Save</button>${item.own?"":` <button class="download" data-act="get" data-name="${n}">Download</button>`}</div></div>${own}</article>`}
 const NORATE='<div class="empty">Abhi kisi ko rating nahi mili. Kisi app ko kholkar star do, wo yahan aa jayegi.</div>';
 function trending(){return [...items,...uploaded].map(x=>({x,s:stat(x.name)})).filter(o=>o.s.n).sort((a,b)=>b.s.avg-a.s.avg||b.s.n-a.s.n).slice(0,10).map(o=>o.x)}
@@ -157,7 +158,7 @@ function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.s
 function saveItem(name){let x=[...items,...uploaded].find(i=>i.name===name);if(!library.some(i=>i.name===name)){library.push(x);render();toast(name+" saved to Library")}else toast("Already in your Library")}
 function downloadItem(name){let x=[...items,...uploaded].find(i=>i.name===name);if(!downloads.some(i=>i.name===name)){downloads.push(x);render();toast(name+" added to Downloads")}else toast("Already in Downloads")}
 let current="home";
-function showPage(page){if(!$(page))page="home";current=page;$("backBtn").hidden=page==="home";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(page){if(!$(page))page="home";if(page!=="upload"&&typeof clearForm==="function"&&current==="upload")clearForm();current=page;$("backBtn").hidden=page==="home";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"})}
 let stack=[],allowed="";
 function route(){const p=location.hash.slice(1)||"home";if($("lock").open)$("lock").close();let t=p;if(t==="upload"&&allowed!=="upload")t="home";if(t==="detail"&&!selected)t="home";if(stack.length>1&&stack[stack.length-2]===t)stack.pop();else if(stack[stack.length-1]!==t)stack.push(t);showPage(t)}
 function go(page){if(page===current)return;allowed=page;location.hash=page;route()}
@@ -171,20 +172,27 @@ function ask(then){if(isOwner())return then();if(!window.vsUser){go("login");ret
 const prep=a=>Object.assign(a,{own:true,icon:a.icon||"📁",size:""});
 const link=v=>/^https?:\/\/\S+$/i.test(v);
 function smallLogo(f){return new Promise(done=>{if(!f)return done("");const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=400;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,400,400);URL.revokeObjectURL(img.src);done(c.toDataURL("image/jpeg",.85))};img.onerror=()=>done("");img.src=URL.createObjectURL(f)})}
+let editing=null;
+const FIELDS=["fLogo","fName","fDesc","fTag","fApk","fHtml","fDate"];
+function setType(v){$("fType").value=v;$("htmlLabel").textContent=v==="game"?"Play link (optional)":"Visit link (optional)"}
+function clearForm(){editing=null;FIELDS.forEach(i=>$(i).value="");$("fName").readOnly=false;$("uploadBtn").textContent="Add to VyroStore"}
+function startEdit(x){clearForm();editing=x;$("fName").value=x.name;$("fName").readOnly=true;$("fDesc").value=x.desc||"";$("fTag").value=x.tag||"";$("fApk").value=x.apk||"";$("fHtml").value=x.html||"";$("fDate").value=x.date||"";setType(x.type);$("uploadBtn").textContent="Save changes";go("upload")}
 $("uploadBtn").onclick=()=>{
  const name=$("fName").value.trim(),desc=$("fDesc").value.trim(),apk=$("fApk").value.trim(),html=$("fHtml").value.trim(),date=$("fDate").value;
  if(!name||!desc)return toast("App name aur description likho");
- if([...items,...uploaded].some(i=>i.name.toLowerCase()===name.toLowerCase()))return toast("Is naam ki app pehle se hai");
+ if(!editing&&[...items,...uploaded].some(i=>i.name.toLowerCase()===name.toLowerCase()))return toast("Is naam ki app pehle se hai");
  if((apk&&!link(apk))||(html&&!link(html)))return toast("Link http se shuru hona chahiye");
  if(!apk&&!html&&!date)return toast("Link ya date me se kuch do");
  ask(async()=>{
-  const app={name,desc,apk,html,date,type:$("fType").value,tag:$("fTag").value.trim(),logo:await smallLogo($("fLogo").files[0]),created:Date.now()};
-  try{await window.vsAdd(key(name),app)}catch(e){return toast("Save nahi hua: "+(e.code||e.message))}
-  ["fLogo","fName","fDesc","fTag","fApk","fHtml","fDate"].forEach(i=>$(i).value="");toast("App add ho gaya");go(app.type+"s")})};
+  const app={name,desc,apk,html,date,type:$("fType").value,tag:$("fTag").value.trim(),logo:await smallLogo($("fLogo").files[0])||(editing&&editing.logo)||"",created:(editing&&editing.created)||Date.now()};
+  if(editing&&editing.icon&&editing.demo)app.icon=editing.icon;
+  try{await window.vsAdd(editing?editing.id:key(name),app)}catch(e){return toast("Save nahi hua: "+(e.code||e.message))}
+  const was=!!editing;clearForm();toast(was?"Changes save ho gaye":"App add ho gaya");go(app.type+"s")})};
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]");if(!b)return;const{act,name}=b.dataset;
  if(act==="save")return saveItem(name);if(act==="get")return downloadItem(name);
  const x=[...items,...uploaded].find(i=>i.name===name);if(!x)return;
+ if(act==="edit")return ask(()=>startEdit(x));
  if(act==="del")return ask(async()=>{if(!confirm(name+" ko hata dein?"))return;try{if(x.demo)await window.vsAdd(x.id,{deleted:true,created:0});else await window.vsDel(x.id);toast("App hata diya");if(current==="detail")back()}catch(e){toast("Delete nahi hua: "+(e.code||e.message))}});
  const l=document.createElement("a");
  l.href=act==="apk"?x.apk:x.html;l.target="_blank";l.rel="noopener";
